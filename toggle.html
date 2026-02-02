@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Toggle Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .toggle-button {
+            display: block;
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .toggle-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .toggle-button:active {
+            transform: translateY(0);
+        }
+
+        .image-info {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Image Toggle Gallery</h1>
+        
+        <div class="image-container">
+            <img id="displayImage" src="https://picsum.photos/800/600?random=1" alt="Gallery Image">
+        </div>
+
+        <button class="toggle-button" onclick="toggleImage()">
+            Toggle Image
+        </button>
+
+        <div class="image-info">
+            <p id="imageLabel">Image 1</p>
+        </div>
+    </div>
+
+    <script>
+        // Array of images with URLs and descriptions
+        const images = [
+            {
+                url: 'https://picsum.photos/800/600?random=1',
+                label: 'Image 1'
+            },
+            {
+                url: 'https://picsum.photos/800/600?random=2',
+                label: 'Image 2'
+            },
+            {
+                url: 'https://picsum.photos/800/600?random=3',
+                label: 'Image 3'
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function toggleImage() {
+            // Increment index and loop back to 0 if at end
+            currentIndex = (currentIndex + 1) % images.length;
+            
+            // Update image and label
+            const imgElement = document.getElementById('displayImage');
+            const labelElement = document.getElementById('imageLabel');
+            
+            imgElement.src = images[currentIndex].url;
+            labelElement.textContent = images[currentIndex].label;
+        }
+
+        // Optional: Add keyboard support (press space to toggle)
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space') {
+                event.preventDefault();
+                toggleImage();
+            }
+        });
+    </script>
+</body>
+</html>
